@@ -69,9 +69,9 @@ def flatten_ranking_groups(ranking_groups: List[Any]) -> List[str]:
     return flat_list
 
 
-def compare_rankings(json_ranking_a: str, json_ranking_b: str) -> str:
-    ranking_a = json.loads(json_ranking_a)
-    ranking_b = json.loads(json_ranking_b)
+def main(json_a: str, json_b: str) -> str:
+    ranking_a = json.loads(json_a)
+    ranking_b = json.loads(json_b)
 
     all_items_a = flatten_ranking_groups(ranking_a)
     all_items_b = flatten_ranking_groups(ranking_b)
@@ -87,14 +87,14 @@ def compare_rankings(json_ranking_a: str, json_ranking_b: str) -> str:
     return json.dumps(contradictions, ensure_ascii=False)
 
 
-def main() -> None:
+def test() -> None:
     ranking_a = json.dumps([1, [2, 3], 4, [5, 6, 7], 8, 9, 10])
     ranking_b = json.dumps([[1, 2], [3, 4, 5], 6, 7, 9, [8, 10]])
 
-    contradictions_json = compare_rankings(ranking_a, ranking_b)
+    contradictions_json = main(ranking_a, ranking_b)
     print("Противоречия между ранжированиями:")
     print(contradictions_json)
 
 
 if __name__ == "__main__":
-    main()
+    test()

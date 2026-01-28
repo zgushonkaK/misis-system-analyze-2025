@@ -81,16 +81,14 @@ def build_hierarchy_matrices(edges_string: str, _: str) -> Tuple[
     )
 
 
-def compute_entropy_and_complexity(
-    relations_string: str, root_vertex_string: str
-) -> Tuple[float, float]:
+def main(s: str, root: str) -> Tuple[float, float]:
     (
         direct_parents_matrix,
         direct_children_matrix,
         indirect_parents_matrix,
         indirect_children_matrix,
         co_parents_matrix,
-    ) = build_hierarchy_matrices(relations_string, root_vertex_string)
+    ) = build_hierarchy_matrices(s, root)
 
     relation_matrices = [
         direct_parents_matrix,
@@ -122,17 +120,15 @@ def compute_entropy_and_complexity(
     return round(entropy_sum, 1), round(normalized_complexity, 1)
 
 
-def main() -> None:
+def test() -> None:
     edges_data = "1,2\n1,3\n3,4\n3,5"
     root_data = "1"
 
-    entropy_value, complexity_value = compute_entropy_and_complexity(
-        edges_data, root_data
-    )
+    entropy_value, complexity_value = main(edges_data, root_data)
 
     print("Энтропия иерархической структуры:", entropy_value)
     print("Нормированная сложность структуры:", complexity_value)
 
 
 if __name__ == "__main__":
-    main()
+    test()

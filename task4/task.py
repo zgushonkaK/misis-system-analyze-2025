@@ -103,9 +103,9 @@ def build_consensus_ranking(
     return final_ranking
 
 
-def reconcile_rankings(json_ranking_a: str, json_ranking_b: str) -> str:
-    ranking_a = json.loads(json_ranking_a)
-    ranking_b = json.loads(json_ranking_b)
+def main(json_a: str, json_b: str) -> str:
+    ranking_a = json.loads(json_a)
+    ranking_b = json.loads(json_b)
 
     items_a = flatten_ranking_structure(ranking_a)
     items_b = flatten_ranking_structure(ranking_b)
@@ -123,15 +123,15 @@ def reconcile_rankings(json_ranking_a: str, json_ranking_b: str) -> str:
     return json.dumps(consensus_ranking, ensure_ascii=False)
 
 
-def main() -> None:
+def test() -> None:
     ranking_a_json = json.dumps([1, [2, 3], 4, [5, 6, 7], 8, 9, 10])
     ranking_b_json = json.dumps([[1, 2], [3, 4, 5], 6, 7, 9, [8, 10]])
 
-    reconciled_ranking = reconcile_rankings(ranking_a_json, ranking_b_json)
+    reconciled_ranking = main(ranking_a_json, ranking_b_json)
 
     print("Согласованное ранжирование:")
     print(reconciled_ranking)
 
 
 if __name__ == "__main__":
-    main()
+    test()
